@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>A.B.K Foundation · Fixed Navigation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* { 
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #f5f5f5;
+    --primary: #1f2a2a;
+    --gold: #c6a96b;
+    --beige: #e8dfd6;
+    --accent: #e85c4b;
+    --white: #ffffff;
+    --gray: #888888;
+    --lightgray: #dddddd;
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background: var(--bg); 
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 15px;
+    width: 100%;
+}
+
+/* Top bar */
+.top-bar { 
+    background: var(--white); 
+    border-bottom: 1px solid var(--lightgray); 
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.header-flex { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px 0; 
+    flex-wrap: wrap; 
+}
+.logo { 
+    font-size: 20px; 
+    font-weight: 700;
+    letter-spacing: 1px; 
+    text-decoration: none; 
+    color: var(--white); 
+    background: var(--accent); 
+    padding: 6px 14px; 
+    border-radius: 30px;
+}
+.nav-links a { 
+    margin-left: 20px; 
+    text-decoration: none; 
+    color: var(--primary); 
+    font-size: 14px; 
+    cursor: pointer; 
+    font-weight: 500;
+}
+.nav-links a:hover { 
+    color: var(--accent); 
+}
+
+/* Search Bar */
+.search-container {
+    background: var(--white);
+    padding: 15px 0;
+    border-bottom: 1px solid var(--lightgray);
+    position: sticky;
+    top: 60px;
+    z-index: 99;
+}
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f0f0f0;
+    border-radius: 30px;
+    padding: 8px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid var(--lightgray);
+}
+.search-wrapper i {
+    color: var(--gray);
+    font-size: 18px;
+    margin-right: 10px;
+}
+.search-wrapper input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 0;
+    font-size: 15px;
+    outline: none;
+}
+.search-wrapper input::placeholder {
+    color: var(--gray);
+}
+.search-wrapper button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.search-wrapper button:hover {
+    background: #c04a3b;
+}
+
+/* Flash Sale Banner */
+.flash-sale {
+    background: linear-gradient(135deg, var(--accent), #ff8a7a);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+.flash-sale i {
+    margin-right: 8px;
+}
+
+/* Product Grid */
+.product-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); 
+    gap: 12px; 
+    margin: 20px 0; 
+    width: 100%;
+}
+.product-card { 
+    background: white; 
+    border-radius: 12px; 
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid var(--lightgray);
+    animation: fadeIn 0.5s ease;
+}
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Random heights for masonry effect */
+.product-card:nth-child(3n+1) .product-image { height: 180px; }
+.product-card:nth-child(3n+2) .product-image { height: 200px; }
+.product-card:nth-child(3n+3) .product-image { height: 160px; }
+.product-card:nth-child(5n+4) .product-image { height: 220px; }
+.product-card:nth-child(7n+5) .product-image { height: 170px; }
+
+.product-image {
+    width: 100%;
+    background: #f9f9f9;
+    position: relative;
+}
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Discount Badge */
+.discount-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--accent);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+/* Product Info */
+.product-info {
+    padding: 12px 10px 15px;
+}
+.product-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 40px;
+}
+.price-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.current-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+}
+.original-price {
+    font-size: 13px;
+    color: var(--gray);
+    text-decoration: line-through;
+}
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ffb800;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+.rating span {
+    color: var(--gray);
+    margin-left: 4px;
+}
+.sold-count {
+    font-size: 12px;
+    color: var(--gray);
+}
+.buy-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 8px;
+}
+.buy-btn:hover {
+    background: #c04a3b;
+}
+
+/* Category Pills */
+.category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 10px;
+    justify-content: center;
+}
+.category-pill {
+    background: white;
+    border: 1px solid var(--lightgray);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.category-pill:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+.category-pill.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* No Results */
+.no-results {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--gray);
+    font-size: 16px;
+}
+.no-results i {
+    font-size: 50px;
+    margin-bottom: 15px;
+    color: var(--lightgray);
+}
+
+/* Contact Information Card */
+.contact-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid var(--lightgray);
+}
+.contact-card h3 {
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 10px;
+}
+.info-item i {
+    font-size: 20px;
+    color: var(--accent);
+    width: 30px;
+    text-align: center;
+}
+.info-item .label {
+    font-weight: 600;
+    color: #555;
+    font-size: 13px;
+}
+.info-item .value {
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* About section */
+.about-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    line-height: 1.8;
+    margin-top: 20px;
+}
+.about-content p {
+    margin-bottom: 12px;
+    color: #2d3a3a;
+}
+.highlight {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+footer { 
+    background: var(--white); 
+    padding: 25px; 
+    text-align: center; 
+    font-size: 13px; 
+    margin-top: 40px;
+    border-top: 1px solid var(--lightgray);
+    width: 100%;
+    color: var(--gray);
+}
+
+/* Hidden class */
+.hidden {
+    display: none !important;
+}
+
+/* SPLASH SCREEN - Spinner */
+#splashScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2c3a3a, #1f2a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+/* Product Click Spinner */
+#clickSpinner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(3px);
+}
+.spinner-container {
+    text-align: center;
+    color: white;
+}
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(255,255,255,0.2);
+    border-top: 5px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.spinner-container p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .search-wrapper {
+        padding: 5px 15px;
+    }
+    .search-wrapper button {
+        padding: 6px 15px;
+        font-size: 13px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .product-card:nth-child(3n+1) .product-image,
+    .product-card:nth-child(3n+2) .product-image,
+    .product-card:nth-child(3n+3) .product-image,
+    .product-card:nth-child(5n+4) .product-image,
+    .product-card:nth-child(7n+5) .product-image {
+        height: 150px;
+    }
+    .header-flex {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .nav-links a {
+        margin: 0 10px;
+    }
+    .contact-info {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- INITIAL SPLASH SCREEN - Spinner Circle (3 seconds) -->
+<div id="splashScreen">
+    <div class="spinner-container">
+        <div class="spinner"></div>
+        <p>A.B.K FOUNDATION</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">Loading amazing products...</p>
+    </div>
+</div>
+
+<!-- PRODUCT CLICK SPINNER (2 seconds) -->
+<div id="clickSpinner">
+    <div class="spinner-container">
+        <div class="spinner"></div>
+        <p>Loading product...</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">Please wait</p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" style="display: none;">
+    <div class="top-bar">
+        <div class="container header-flex">
+            <a class="logo">A.B.K FOUNDATION</a>
+            <div class="nav-links">
+                <a id="navHome">Home</a>
+                <a id="navAbout">About</a>
+                <a id="navContact">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <div class="container">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search for products...">
+                <button id="searchButton"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flash Sale Banner -->
+    <div class="container">
+        <div class="flash-sale">
+            <i class="fas fa-bolt"></i> FLASH SALE • UP TO 50% OFF • LIMITED TIME <i class="fas fa-bolt"></i>
+        </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="container">
+        <div class="category-pills" id="categoryPills">
+            <span class="category-pill active" data-category="all">All</span>
+            <span class="category-pill" data-category="jewelry">Jewelry</span>
+            <span class="category-pill" data-category="earrings">Earrings</span>
+            <span class="category-pill" data-category="rose">Rose</span>
+            <span class="category-pill" data-category="small">Small</span>
+            <span class="category-pill" data-category="glasses">Glasses</span>
+            <span class="category-pill" data-category="others">Others</span>
+            <span class="category-pill" data-category="phones">Phones</span>
+            <span class="category-pill" data-category="watches">Watches</span>
+            <span class="category-pill" data-category="caps">Caps</span>
+            <span class="category-pill" data-category="jellabiya">Jellabiya</span>
+        </div>
+    </div>
+
+    <!-- MAIN SECTION - All Products Mixed Together -->
+    <section id="mainSection">
+        <div class="container">
+            <!-- Home button to return to top -->
+            <button class="home-btn" id="homeTopBtn" style="background: var(--accent); color: white; border: none; padding: 8px 20px; border-radius: 30px; cursor: pointer; margin-bottom: 15px; font-weight: 500;"><i class="fas fa-arrow-up"></i> Back to Top</button>
+            
+            <!-- Product Count -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <p style="color: var(--gray); font-size: 14px;" id="productCount">Loading products...</p>
+            </div>
+            
+            <!-- Product Grid -->
+            <div class="product-grid" id="allProductsGrid"></div>
+            
+            <!-- No Results Message -->
+            <div class="no-results hidden" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try a different search term or category</p>
+            </div>
+
+            <!-- Contact Information Card -->
+            <div class="contact-card">
+                <h3><i class="fas fa-store"></i> Son of A.B.K Store</h3>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <div class="label">Name</div>
+                            <div class="value">Son of A.B.K</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <div class="label">Phone Numbers</div>
+                            <div class="value">08104041751 • 09163358132</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <div class="label">State / LGA</div>
+                            <div class="value">Adamawa State • Damsa</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <div class="label">Address</div>
+                            <div class="value">Behind Rest House, Nasarawo Damsa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="aboutSection" style="display:none;">
+        <div class="container">
+            <div class="about-content">
+                <h2 style="color: var(--accent); margin-bottom: 25px;">✨ ABOUT A.B.K FOUNDATION</h2>
+                <p><span class="highlight">Welcome to A.B.K Foundation Store</span> — where beauty meets excellence.</p>
+                <p>Discover a world of premium foundation collections designed just for you.</p>
+                <p>Experience quality at its peak with every product you purchase.</p>
+                <p>We proudly deal in all kinds of foundation collections.</p>
+                <p>From skincare to makeup, we bring beauty to life.</p>
+                <p>Imagine confidence that shines through flawless products.</p>
+                <p>Our store is built on trust, authenticity, and satisfaction.</p>
+                <p>We carefully select products that meet modern beauty standards.</p>
+                <p>Enjoy affordable luxury without compromising quality.</p>
+                <p>Transform your daily routine into a glamorous experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contactSection" style="display:none;">
+        <div class="container">
+            <div class="contact-content" style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
+                <h2 style="color: var(--accent); margin-bottom: 25px;">📞 CONTACT A.B.K FOUNDATION</h2>
+                <p>📍 Behind Rest House, Nasarawo Damsa</p>
+                <p>🗺️ Adamawa State, Damsa Local Government</p>
+                <p>📞 <strong class="highlight">08104041751</strong> • <strong class="highlight">09163358132</strong></p>
+                <p>👤 Son of A.B.K</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>A.B.K Foundation © 2026 — Son of A.B.K Store | All Products Mixed</footer>
+</div>
+
+<script>
+// ========== SPLASH SCREEN TIMER (3 seconds) ==========
+setTimeout(function() {
+    document.getElementById('splashScreen').style.opacity = '0';
+    setTimeout(function() {
+        document.getElementById('splashScreen').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+        initializeApp();
+    }, 500);
+}, 3000);
+
+// Global function to show spinner and navigate
+function showSpinnerAndNavigate(targetSection) {
+    const spinner = document.getElementById('clickSpinner');
+    spinner.style.display = 'flex';
+    
+    setTimeout(function() {
+        spinner.style.display = 'none';
+        // Hide all sections first
+        document.getElementById('mainSection').style.display = 'none';
+        document.getElementById('aboutSection').style.display = 'none';
+        document.getElementById('contactSection').style.display = 'none';
+        // Show target section
+        document.getElementById(targetSection).style.display = 'block';
+    }, 2000);
+}
+
+// Main initialization function
+function initializeApp() {
+    
+    // ========== NAVIGATION WITH SPINNER ==========
+    document.getElementById('navHome').onclick = function() { 
+        showSpinnerAndNavigate('mainSection'); 
+    };
+    document.getElementById('navAbout').onclick = function() { 
+        showSpinnerAndNavigate('aboutSection'); 
+    };
+    document.getElementById('navContact').onclick = function() { 
+        showSpinnerAndNavigate('contactSection'); 
+    };
+    
+    document.getElementById('homeTopBtn').onclick = function() { 
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showSpinnerAndNavigate('mainSection');
+    };
+
+    // ========== COMPLETE PRODUCT DATA ==========
+    const allProducts = [];
+
+    // FEMALE JEWELRY (12 items)
+    const femaleJewelry = [
+        { name: "Royal Heritage Gold Set", image: "https://i.postimg.cc/mZMQXMLr/IMG_20260222_WA0135.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦45,000", sold: "2.5k+ sold" },
+        { name: "Queen Cletus Necklace Set", image: "https://i.postimg.cc/59vw7v4H/IMG_20260222_WA0134.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦42,000", sold: "1.8k+ sold" },
+        { name: "Golden Prestige Bridal Set", image: "https://i.postimg.cc/XNFwHFjr/IMG_20260222_WA0133.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦48,000", sold: "3.2k+ sold" },
+        { name: "African Royalty Gold Jewelry", image: "https://i.postimg.cc/sfSp6Sjp/IMG_20260222_WA0132.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦44,000", sold: "1.2k+ sold" },
+        { name: "Imperial Wedding Gold Set", image: "https://i.postimg.cc/KcLnqLGM/IMG_20260222_WA0131.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦46,000", sold: "2.1k+ sold" },
+        { name: "Classic Cultural Gold Necklace", image: "https://i.postimg.cc/c1YQ9YxT/IMG_20260222_WA0130.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦43,000", sold: "1.5k+ sold" },
+        { name: "Golden Elegance Bridal Set", image: "https://i.postimg.cc/wxJhfJq5/IMG_20260222_WA0129.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦47,000", sold: "2.8k+ sold" },
+        { name: "Heritage Queen Jewelry Set", image: "https://i.postimg.cc/X7b9TJqk/IMG_20260222_WA0128.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦41,000", sold: "1.9k+ sold" },
+        { name: "Luxury Traditional Gold Set", image: "https://i.postimg.cc/nV7vR7F0/IMG_20260222_WA0127.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦49,000", sold: "3.5k+ sold" },
+        { name: "Royal Festival Gold Necklace", image: "https://i.postimg.cc/vHs5pBTh/IMG_20260222_WA0126.jpg", price: "₦30,000", category: "jewelry", originalPrice: "₦42,000", sold: "1.7k+ sold" },
+        { name: "Diamond Gold Necklace", image: "https://i.postimg.cc/gjv8x9t9/IMG_20260222_WA0139.jpg", price: "₦40,000", category: "jewelry", originalPrice: "₦60,000", sold: "4.2k+ sold" },
+        { name: "Royal Emerald Set", image: "https://i.postimg.cc/mZMQXMLT/IMG_20260222_WA0138.jpg", price: "₦40,000", category: "jewelry", originalPrice: "₦58,000", sold: "3.8k+ sold" }
+    ];
+    allProducts.push(...femaleJewelry);
+
+    // FEMALE EARRINGS (10 items)
+    const earrings = [
+        { name: "Stud Earrings", image: "https://i.postimg.cc/Fz2sc16B/IMG_20260222_WA0117-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦28,000", sold: "5.2k+ sold" },
+        { name: "Hoop Earrings", image: "https://i.postimg.cc/7LsChPxk/IMG_20260222_WA0118-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦27,000", sold: "4.8k+ sold" },
+        { name: "Drop Earrings", image: "https://i.postimg.cc/dVJD9Z1z/IMG_20260222_WA0119-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦26,000", sold: "3.9k+ sold" },
+        { name: "Chandelier Earrings", image: "https://i.postimg.cc/7YFnPVKs/IMG_20260222_WA0110-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦29,000", sold: "6.1k+ sold" },
+        { name: "Huggie Earrings", image: "https://i.postimg.cc/C15qsBvp/IMG_20260222_WA0111-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦25,000", sold: "3.4k+ sold" },
+        { name: "Threader Earrings", image: "https://i.postimg.cc/DzBGGdcz/IMG_20260222_WA0113-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦26,500", sold: "2.9k+ sold" },
+        { name: "Ear Cuffs", image: "https://i.postimg.cc/NMFHk9N0/IMG_20260222_WA0115-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦24,000", sold: "3.1k+ sold" },
+        { name: "Cluster Earrings", image: "https://i.postimg.cc/W3zkwF9b/IMG_20260222_WA0114-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦27,500", sold: "4.2k+ sold" },
+        { name: "Tassel Earrings", image: "https://i.postimg.cc/Hxny9cSy/IMG_20260222_WA0116-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦26,000", sold: "3.7k+ sold" },
+        { name: "Drop Hoop Earrings", image: "https://i.postimg.cc/7YFnPVKs/IMG_20260222_WA0110-2.jpg", price: "₦18,000", category: "earrings", originalPrice: "₦28,000", sold: "4.5k+ sold" }
+    ];
+    allProducts.push(...earrings);
+
+    // ROSE EARRINGS (8 items)
+    const rose = [
+        { name: "Rose Set", image: "https://i.postimg.cc/ht4Tt59L/IMG_20260222-WA0074.jpg", price: "₦7,000", category: "rose", originalPrice: "₦12,000", sold: "7.2k+ sold" },
+        { name: "Floral Set", image: "https://i.postimg.cc/B62XgTxr/IMG_20260222-WA0073.jpg", price: "₦7,000", category: "rose", originalPrice: "₦11,500", sold: "6.8k+ sold" },
+        { name: "Blossom Set", image: "https://i.postimg.cc/mD7twYYG/IMG_20260222-WA0072.jpg", price: "₦7,000", category: "rose", originalPrice: "₦12,500", sold: "8.1k+ sold" },
+        { name: "Flower Jewel", image: "https://i.postimg.cc/RFwNR7cj/IMG_20260222-WA0069.jpg", price: "₦7,000", category: "rose", originalPrice: "₦11,000", sold: "5.9k+ sold" },
+        { name: "Rose Charm", image: "https://i.postimg.cc/zfsyKtgm/IMG_20260222-WA0068.jpg", price: "₦7,000", category: "rose", originalPrice: "₦13,000", sold: "9.2k+ sold" },
+        { name: "Petal Set", image: "https://i.postimg.cc/Y9Qh366q/IMG_20260222-WA0064.jpg", price: "₦7,000", category: "rose", originalPrice: "₦12,000", sold: "7.5k+ sold" },
+        { name: "Bloom Set", image: "https://i.postimg.cc/0jxrHznd/IMG_20260222-WA0066.jpg", price: "₦7,000", category: "rose", originalPrice: "₦11,800", sold: "6.3k+ sold" },
+        { name: "Love Flower", image: "https://i.postimg.cc/zfsyKtgm/IMG_20260222-WA0068.jpg", price: "₦7,000", category: "rose", originalPrice: "₦12,200", sold: "7.8k+ sold" }
+    ];
+    allProducts.push(...rose);
+
+    // SMALL EARRINGS (12 items)
+    const small = [
+        { name: "Mini Stud", image: "https://i.postimg.cc/8PSLq5cB/IMG_20260222-WA0097.jpg", price: "₦2,800", category: "small", originalPrice: "₦5,000", sold: "15.2k+ sold" },
+        { name: "Tiny Drop", image: "https://i.postimg.cc/dtYGz13N/IMG_20260222-WA0096.jpg", price: "₦2,800", category: "small", originalPrice: "₦4,800", sold: "12.5k+ sold" },
+        { name: "Crystal Dot", image: "https://i.postimg.cc/5NV8Z0yP/IMG_20260222-WA0093.jpg", price: "₦2,800", category: "small", originalPrice: "₦5,200", sold: "18.3k+ sold" },
+        { name: "Simple Hoop", image: "https://i.postimg.cc/YqzQkHmt/IMG_20260222-WA0091.jpg", price: "₦2,800", category: "small", originalPrice: "₦4,900", sold: "14.1k+ sold" },
+        { name: "Pearl Stud", image: "https://i.postimg.cc/xT2LWC8w/IMG_20260222-WA0090.jpg", price: "₦2,800", category: "small", originalPrice: "₦5,300", sold: "16.7k+ sold" },
+        { name: "Gold Circle", image: "https://i.postimg.cc/m2s70DhR/IMG_20260222-WA0089.jpg", price: "₦2,800", category: "small", originalPrice: "₦4,700", sold: "11.9k+ sold" },
+        { name: "Silver Knot", image: "https://i.postimg.cc/4NgprdnG/IMG_20260222-WA0088.jpg", price: "₦2,800", category: "small", originalPrice: "₦5,100", sold: "13.4k+ sold" },
+        { name: "Minimal Bar", image: "https://i.postimg.cc/GhxvrCst/IMG_20260222-WA0087.jpg", price: "₦2,800", category: "small", originalPrice: "₦4,600", sold: "10.8k+ sold" },
+        { name: "Heartlet", image: "https://i.postimg.cc/gkH3dW62/IMG_20260222-WA0086.jpg", price: "₦2,800", category: "small", originalPrice: "₦5,400", sold: "19.2k+ sold" },
+        { name: "Zircon Twist", image: "https://i.postimg.cc/PrQ1hj8P/IMG_20260222-WA0085.jpg", price: "₦2,800", category: "small", originalPrice: "₦4,800", sold: "12.2k+ sold" },
+        { name: "Tiny Charm", image: "https://i.postimg.cc/wTQDHpsB/IMG_20260222-WA0084.jpg", price: "₦2,800", category: "small", originalPrice: "₦5,000", sold: "14.6k+ sold" },
+        { name: "Classic Sleeper", image: "https://i.postimg.cc/kXvW9mtR/IMG_20260222-WA0083.jpg", price: "₦2,800", category: "small", originalPrice: "₦4,500", sold: "9.7k+ sold" }
+    ];
+    allProducts.push(...small);
+
+    // EYE GLASSES (10 items)
+    const glasses = [
+        { name: "Classic Frame", image: "https://i.postimg.cc/XYFVCrDt/IMG_20260222-WA0055.jpg", price: "₦13,000", category: "glasses", originalPrice: "₦22,000", sold: "3.2k+ sold" },
+        { name: "Retro Style", image: "https://i.postimg.cc/W1r2kdff/IMG_20260222-WA0054.jpg", price: "₦13,000", category: "glasses", originalPrice: "₦21,000", sold: "2.8k+ sold" },
+        { name: "Gold Rim", image: "https://i.postimg.cc/BnDqKjw7/IMG_20260222-WA0053.jpg", price: "₦13,000", category: "glasses", originalPrice: "₦23,000", sold: "4.1k+ sold" },
+        { name: "Cat Eye", image: "https://i.postimg.cc/RZfMHWbX/IMG_20260222-WA0052.jpg", price: "₦13,000", category: "glasses", originalPrice: "₦22,500", sold: "3.5k+ sold" },
+        { name: "Square Lens", image: "https://i.postimg.cc/Hk5pyrP6/IMG_20260222-WA0051.jpg", price: "₦13,000", category: "glasses", originalPrice: "₦20,000", sold: "2.4k+ sold" },
+        { name: "Aviator", image: "https://i.postimg.cc/Sx8yMnt3/IMG_20260222-WA0050.jpg", price: "₦13,000", category: "glasses", originalPrice: "₦24,000", sold: "5.2k+ sold" },
+        { name: "Crystal Glass", image: "https://i.postimg.cc/tJhWs0SL/IMG-20260222-WA0166.jpg", price: "₦15,000", category: "glasses", originalPrice: "₦28,000", sold: "2.1k+ sold" },
+        { name: "Elegant Tumbler", image: "https://i.postimg.cc/0jg755fM/IMG-20260222-WA0165.jpg", price: "₦15,000", category: "glasses", originalPrice: "₦27,000", sold: "1.9k+ sold" },
+        { name: "Decor Cup", image: "https://i.postimg.cc/cCQwvq9k/IMG-20260222-WA0164.jpg", price: "₦15,000", category: "glasses", originalPrice: "₦26,000", sold: "1.7k+ sold" },
+        { name: "Gold Rim Glass", image: "https://i.postimg.cc/vTWf4Rqk/IMG-20260222-WA0163.jpg", price: "₦15,000", category: "glasses", originalPrice: "₦29,000", sold: "2.3k+ sold" }
+    ];
+    allProducts.push(...glasses);
+
+    // OTHERS (6 items)
+    const others = [
+        { name: "Beaded Bracelet", image: "https://i.postimg.cc/2ym3X1GT/IMG_20260222_WA0061.jpg", price: "₦7,000", category: "others", originalPrice: "₦12,000", sold: "8.2k+ sold" },
+        { name: "Leather Pouch", image: "https://i.postimg.cc/gjdrBxss/IMG_20260222_WA0060.jpg", price: "₦7,000", category: "others", originalPrice: "₦11,000", sold: "6.5k+ sold" },
+        { name: "Fashion Ring", image: "https://i.postimg.cc/cL143qkZ/IMG_20260222_WA0121-3.jpg", price: "₦7,000", category: "others", originalPrice: "₦13,000", sold: "9.1k+ sold" },
+        { name: "Classic Sleeper", image: "https://i.postimg.cc/kXvW9mtR/IMG_20260222-WA0083.jpg", price: "₦6,000", category: "others", originalPrice: "₦10,000", sold: "7.4k+ sold" },
+        { name: "Gold Chain", image: "https://i.postimg.cc/tCNFyjVV/IMG_20260222-WA0082.jpg", price: "₦6,000", category: "others", originalPrice: "₦9,500", sold: "5.8k+ sold" },
+        { name: "Pearl Necklace", image: "https://i.postimg.cc/vHt5Ms6g/IMG_20260222-WA0081.jpg", price: "₦6,000", category: "others", originalPrice: "₦11,000", sold: "6.9k+ sold" }
+    ];
+    allProducts.push(...others);
+
+    // PHONES (remaining models)
+    const phones = [
+        { name: "Spark 30", image: "https://i.postimg.cc/XYR6vTGK/IMG_20260222_WA0148.jpg", price: "Available", category: "phones", originalPrice: "₦150,000", sold: "6.7k+ sold" },
+        { name: "Pop 10", image: "https://i.postimg.cc/GmWnpZ8y/IMG_20260222_WA0150.jpg", price: "Available", category: "phones", originalPrice: "₦85,000", sold: "9.2k+ sold" },
+        { name: "Hot 60 Pro", image: "https://i.postimg.cc/Cx3pKWBK/IMG_20260222_WA0149.jpg", price: "Available", category: "phones", originalPrice: "₦120,000", sold: "5.4k+ sold" },
+        { name: "Redmi 15C", image: "https://i.postimg.cc/XYG04VJj/IMG_20260222_WA0152.jpg", price: "Available", category: "phones", originalPrice: "₦95,000", sold: "7.8k+ sold" },
+        { name: "Pop 10 (2nd)", image: "https://i.postimg.cc/mgvWr0zg/IMG_20260222_WA0151.jpg", price: "Available", category: "phones", originalPrice: "₦88,000", sold: "6.2k+ sold" },
+        { name: "Smart 10", image: "https://i.postimg.cc/8PnV2FTX/IMG_20260222_WA0154.jpg", price: "Available", category: "phones", originalPrice: "₦78,000", sold: "8.5k+ sold" },
+        { name: "Hot 60i", image: "https://i.postimg.cc/T3LXfRw3/IMG_20260222_WA0153.jpg", price: "Available", category: "phones", originalPrice: "₦110,000", sold: "4.9k+ sold" },
+        { name: "Asus ROG Phone 7", image: "https://i.postimg.cc/t4ZHpXgk/IMG_20260222_WA0156.jpg", price: "Available", category: "phones", originalPrice: "₦520,000", sold: "2.3k+ sold" },
+        { name: "Galaxy A17", image: "https://i.postimg.cc/kXhd0V7j/IMG_20260222_WA0155.jpg", price: "Available", category: "phones", originalPrice: "₦180,000", sold: "3.5k+ sold" }
+    ];
+    allProducts.push(...phones);
+
+    // WATCHES (8 items)
+    const watches = [
+        { name: "Rolex Watch", image: "https://i.postimg.cc/fWjVSvWS/IMG_20260222-WA0042.jpg", price: "₦18,000", category: "watches", originalPrice: "₦35,000", sold: "4.2k+ sold" },
+        { name: "Hublot Watch", image: "https://i.postimg.cc/C5Ndywr9/IMG_20260222-WA0039.jpg", price: "₦18,000", category: "watches", originalPrice: "₦34,000", sold: "3.8k+ sold" },
+        { name: "Omega Watch", image: "https://i.postimg.cc/gjDr9Gt5/IMG_20260222-WA0044.jpg", price: "₦18,000", category: "watches", originalPrice: "₦36,000", sold: "4.5k+ sold" },
+        { name: "Tag Heuer Watch", image: "https://i.postimg.cc/PJmYCG3g/IMG_20260222-WA0043.jpg", price: "₦18,000", category: "watches", originalPrice: "₦33,000", sold: "3.2k+ sold" },
+        { name: "Cartier Watch", image: "https://i.postimg.cc/GtQ90bS0/IMG_20260222-WA0045.jpg", price: "₦18,000", category: "watches", originalPrice: "₦37,000", sold: "4.9k+ sold" },
+        { name: "Tissot Watch", image: "https://i.postimg.cc/6qwT18cm/IMG_20260222-WA0047.jpg", price: "₦18,000", category: "watches", originalPrice: "₦32,000", sold: "2.9k+ sold" },
+        { name: "Seiko Watch", image: "https://i.postimg.cc/43DYVLhF/IMG_20260222-WA0080.jpg", price: "₦18,000", category: "watches", originalPrice: "₦31,000", sold: "2.5k+ sold" },
+        { name: "Casio Watch", image: "https://i.postimg.cc/1zk8wCNT/IMG_20260222-WA0079.jpg", price: "₦18,000", category: "watches", originalPrice: "₦28,000", sold: "6.2k+ sold" }
+    ];
+    allProducts.push(...watches);
+
+    // MALE CAPS (12 items)
+    const caps = [
+        { name: "Classic Cap", image: "https://i.postimg.cc/0jfrg9H9/IMG_20260222-WA0037.jpg", price: "₦5,000", category: "caps", originalPrice: "₦8,000", sold: "7.2k+ sold" },
+        { name: "Urban Street Cap", image: "https://i.postimg.cc/kGcDr7hM/IMG_20260222-WA0035.jpg", price: "₦5,000", category: "caps", originalPrice: "₦8,500", sold: "8.1k+ sold" },
+        { name: "Royal Blue Cap", image: "https://i.postimg.cc/BbgtWJwS/IMG_20260222-WA0034.jpg", price: "₦5,000", category: "caps", originalPrice: "₦7,800", sold: "6.5k+ sold" },
+        { name: "Sport Flex Cap", image: "https://i.postimg.cc/T2qK5c2t/IMG_20260222-WA0032.jpg", price: "₦5,000", category: "caps", originalPrice: "₦8,200", sold: "7.8k+ sold" },
+        { name: "Casual Grey Cap", image: "https://i.postimg.cc/dQmhZ9Qm/IMG_20260222-WA0031.jpg", price: "₦5,000", category: "caps", originalPrice: "₦7,500", sold: "5.9k+ sold" },
+        { name: "Modern Fit Cap", image: "https://i.postimg.cc/Znk6YYc0/IMG_20260222-WA0027.jpg", price: "₦5,000", category: "caps", originalPrice: "₦8,000", sold: "6.8k+ sold" },
+        { name: "Premium Style Cap", image: "https://i.postimg.cc/sxF5ffcM/IMG_20260222-WA0026.jpg", price: "₦5,000", category: "caps", originalPrice: "₦8,800", sold: "9.2k+ sold" },
+        { name: "Vintage Cap", image: "https://i.postimg.cc/8kB7fbky/IMG_20260222-WA0025.jpg", price: "₦5,000", category: "caps", originalPrice: "₦7,200", sold: "5.2k+ sold" },
+        { name: "Signature Cap", image: "https://i.postimg.cc/xjyXNPjp/IMG_20260222-WA0024.jpg", price: "₦5,000", category: "caps", originalPrice: "₦8,300", sold: "7.4k+ sold" },
+        { name: "Elite Fashion Cap", image: "https://i.postimg.cc/D0V1ffgW/IMG_20260222-WA0020.jpg", price: "₦5,000", category: "caps", originalPrice: "₦8,600", sold: "8.5k+ sold" },
+        { name: "Luxury Cap", image: "https://i.postimg.cc/qqLHBqTF/IMG_20260222-WA0023-2.jpg", price: "₦5,000", category: "caps", originalPrice: "₦9,000", sold: "10.2k+ sold" },
+        { name: "Casual Trend Cap", image: "https://i.postimg.cc/gcqxLKcT/IMG_20260222-WA0030.jpg", price: "₦5,000", category: "caps", originalPrice: "₦7,900", sold: "6.3k+ sold" }
+    ];
+    allProducts.push(...caps);
+
+    // MALE JELLABIYA (6 items)
+    const jellabiya = [
+        { name: "Blue Jellabiya", image: "https://i.postimg.cc/Ls2674YY/IMG_20260226-WA0003.jpg", price: "Available", category: "jellabiya", originalPrice: "₦15,000", sold: "3.2k+ sold" },
+        { name: "3 Set Jellabiya", image: "https://i.postimg.cc/zvj3mq29/IMG_20260222-WA0057.jpg", price: "Available", category: "jellabiya", originalPrice: "₦14,500", sold: "2.8k+ sold" },
+        { name: "All Colors Jellabiya", image: "https://i.postimg.cc/L5Rh0JDC/IMG_20260222-WA0058.jpg", price: "Available", category: "jellabiya", originalPrice: "₦15,500", sold: "3.5k+ sold" },
+        { name: "4 Set Jellabiya", image: "https://i.postimg.cc/XJBw0Bwj/IMG_20260226-WA0001.jpg", price: "Available", category: "jellabiya", originalPrice: "₦16,000", sold: "4.1k+ sold" },
+        { name: "Any Colors Jellabiya", image: "https://i.postimg.cc/ZRvrhvrY/IMG_20260226-WA0000.jpg", price: "Available", category: "jellabiya", originalPrice: "₦14,000", sold: "2.5k+ sold" },
+        { name: "Red Jellabiya", image: "https://i.postimg.cc/NM21w21g/IMG_20260226-WA0002.jpg", price: "Available", category: "jellabiya", originalPrice: "₦15,200", sold: "3.0k+ sold" }
+    ];
+    allProducts.push(...jellabiya);
+
+    // Shuffle array to create random order
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    const shuffledProducts = shuffleArray([...allProducts]);
+
+    // ========== DISPLAY PRODUCTS ==========
+    const grid = document.getElementById('allProductsGrid');
+    const productCount = document.getElementById('productCount');
+    const noResults = document.getElementById('noResults');
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
+    const categoryPills = document.querySelectorAll('.category-pill');
+
+    let currentCategory = 'all';
+    let currentSearchTerm = '';
+
+    function renderProducts() {
+        let filtered = shuffledProducts;
+        
+        // Filter by category
+        if (currentCategory !== 'all') {
+            filtered = filtered.filter(p => p.category === currentCategory);
+        }
+        
+        // Filter by search term
+        if (currentSearchTerm.trim() !== '') {
+            const term = currentSearchTerm.toLowerCase().trim();
+            filtered = filtered.filter(p => p.name.toLowerCase().includes(term));
+        }
+        
+        // Update count
+        productCount.textContent = `${filtered.length} products found`;
+        
+        // Show/hide no results
+        if (filtered.length === 0) {
+            noResults.classList.remove('hidden');
+            grid.innerHTML = '';
+        } else {
+            noResults.classList.add('hidden');
+            
+            // Generate HTML
+            grid.innerHTML = filtered.map(product => {
+                // Calculate discount percentage
+                const currentPriceNum = parseFloat(product.price.replace('₦', '').replace(',', ''));
+                const originalPriceNum = parseFloat(product.originalPrice.replace('₦', '').replace(',', ''));
+                const discount = isNaN(currentPriceNum) || isNaN(originalPriceNum) ? 30 : Math.floor((1 - currentPriceNum / originalPriceNum) * 100);
+                
+                // Random rating between 4.0 and 5.0
+                const rating = (4 + Math.random()).toFixed(1);
+                // Random reviews
+                const reviews = Math.floor(Math.random() * 500) + 100;
+                
+                return `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        <div class="discount-badge">-${discount}%</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="price-section">
+                            <span class="current-price">${product.price}</span>
+                            <span class="original-price">${product.originalPrice}</span>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>${rating} (${reviews})</span>
+                        </div>
+                        <div class="sold-count">${product.sold}</div>
+                        <button class="buy-btn" onclick="buyProduct('${product.name}', '${product.image}')">🛒 Buy Now</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+    }
+
+    // Buy function with spinner and navigation to home
+    window.buyProduct = function(name, image) {
+        const spinner = document.getElementById('clickSpinner');
+        spinner.style.display = 'flex';
+        
+        setTimeout(function() {
+            spinner.style.display = 'none';
+            // Ensure we're on main section
+            document.getElementById('mainSection').style.display = 'block';
+            document.getElementById('aboutSection').style.display = 'none';
+            document.getElementById('contactSection').style.display = 'none';
+            
+            const message = `Hi A.B.K Foundation, I'm interested in ${name} ${image}`;
+            const waLink = `https://wa.me/2348104041751?text=${encodeURIComponent(message)}`;
+            window.open(waLink, '_blank');
+        }, 2000);
+    };
+
+    // Search functionality
+    function performSearch() {
+        currentSearchTerm = searchInput.value;
+        // Ensure we're on main section when searching
+        document.getElementById('mainSection').style.display = 'block';
+        document.getElementById('aboutSection').style.display = 'none';
+        document.getElementById('contactSection').style.display = 'none';
+        renderProducts();
+    }
+
+    searchButton.onclick = performSearch;
+    searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') performSearch();
+    });
+
+    // Category pill clicks - NOW WORKS FROM ANY PAGE
+    categoryPills.forEach(pill => {
+        pill.onclick = function() {
+            // First, navigate to main section
+            document.getElementById('mainSection').style.display = 'block';
+            document.getElementById('aboutSection').style.display = 'none';
+            document.getElementById('contactSection').style.display = 'none';
+            
+            // Then update category and render
+            categoryPills.forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+            currentCategory = this.dataset.category;
+            renderProducts();
+            
+            // Scroll to products
+            document.getElementById('allProductsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+    });
+
+    // Initial render
+    renderProducts();
+}
+</script>
+</body>
+</html>
